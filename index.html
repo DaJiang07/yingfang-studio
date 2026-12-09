@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>影坊 Studio · AI 短剧桌面工作台下载</title>
+  <meta name="description" content="影坊 Studio — AI 短剧从剧本到成片的一体化桌面工作台。支持 Windows 64 位一键安装与增量在线热更新。" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="./logo.png" alt="影坊 Studio" width="30" height="30" />
+        <span class="brand-name">影坊 Studio</span>
+        <span id="nav-version" class="version-pill">读取版本…</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#changelog">更新日志</a>
+        <a href="#features">核心能力</a>
+        <a href="#quickstart">安装指引</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Windows 10 / 11（64 位）桌面端 · 内置在线热更新</span>
+        </div>
+
+        <h1 class="hero-title">
+          AI 短剧从剧本到成片的<br />一体化桌面工作台
+        </h1>
+
+        <p class="hero-desc">
+          原文拆章、角色圣经、逐镜分镜、本地/云端生图生视频、全局音色配音与成片混音全流程闭环。数据本地留存，后续迭代软件内约 5 MB 自动增量热更，无需反复重装。
+        </p>
+
+        <div class="hero-actions">
+          <a id="download-btn" class="btn btn-primary" href="#" rel="noopener">
+            <span class="btn-main">下载 Windows 安装包</span>
+            <span id="download-btn-sub" class="btn-sub">正在获取最新版本信息…</span>
+          </a>
+          <a class="btn btn-secondary" href="#changelog">查看更新日志</a>
+        </div>
+
+        <p id="hot-update-hint" class="sync-hint" hidden></p>
+        <p id="status-error" class="status-warn" hidden></p>
+
+        <ul class="trust-row">
+          <li><strong>本地隐私留存</strong><span>SQLite 项目库与素材留在你本机</span></li>
+          <li><strong>增量热更</strong><span>代码迭代仅 ~5 MB，升级前自动备份数据库</span></li>
+          <li><strong>开箱即用</strong><span>内置 Node / FFmpeg 运行时，免配置环境</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="changelog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>当前版本与更新日志</h2>
+          <span id="sync-badge" class="sync-badge">实时同步自发布源</span>
+        </div>
+
+        <div class="release-card">
+          <div class="release-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">最新在线版本</span>
+              <strong id="meta-latest-version" class="meta-value accent">—</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">发布时间</span>
+              <strong id="meta-built-at" class="meta-value">—</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">安装包版本 / 体积</span>
+              <strong id="meta-installer-info" class="meta-value">—</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">日常热更代码层</span>
+              <strong id="meta-hot-size" class="meta-value">—</strong>
+            </div>
+          </div>
+
+          <div class="notes-block">
+            <div class="notes-title">本次更新说明</div>
+            <pre id="release-notes" class="notes-body">正在从发布源同步更新日志…</pre>
+          </div>
+
+          <div id="checksum-row" class="checksum-row" hidden>
+            <div class="checksum-info">
+              <span class="checksum-label">安装包 SHA-256：</span>
+              <code id="meta-sha256" class="checksum-code">—</code>
+            </div>
+            <button id="copy-sha-btn" type="button" class="btn-inline">复制校验码</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>为长连贯 AI 短剧生产而设计</h2>
+          <span class="section-sub">从一章原文到可交付成片，每一步都可控、可复核</span>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-tag">01 · 剧本与圣经</div>
+            <h3>结构化拆章与资产设定</h3>
+            <p>导入原文自动抽取角色、场景、道具设定卡与跨集外观一致性约束，所有下游分镜引用单一真源。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">02 · 分镜与生图</div>
+            <h3>可视化镜表与多路由生图</h3>
+            <p>逐镜编排机位、景别、对白与首帧参考策略，支持本地生图、云 GPU 与多家 API 灵活切换。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">03 · 视频与后期</div>
+            <h3>云端生视频、配音与混音</h3>
+            <p>接入云 GPU MiniMax H3 与多档视频 API；内置全局音色库、字幕节奏与 BGM 混音导出成片。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">04 · 安全与热更</div>
+            <h3>Ed25519 验签与失败自动回滚</h3>
+            <p>客户端启动与定时静默检查更新，有活动任务不强停；升级前自动备份数据库，异常 60 秒自动回滚。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>三步快速安装</h2>
+          <span class="section-sub">推荐 Windows 10 / 11 64 位，预留 2 GB 以上可用磁盘空间</span>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">1</span>
+            <h3>下载并解压</h3>
+            <p>点击顶部按钮下载 <code>.zip</code> 安装包，右键选择「全部解压缩」得到安装向导 <code>.exe</code>。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">2</span>
+            <h3>运行安装向导</h3>
+            <p>双击安装程序选择目录并完成安装，桌面会自动生成快捷方式。首次运行如遇 Windows SmartScreen 提示，点击「<strong>更多信息 → 仍要运行</strong>」即可。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">3</span>
+            <h3>后续应用内秒级热更</h3>
+            <p>之后每次版本迭代无需回网站重下大包，打开软件后顶部会提示新版本与更新日志，点击「立即更新」即可在数秒内完成升级。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 影坊 Studio</span>
+      <span class="footer-note">本页版本信息与更新日志由发布源自动同步</span>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
