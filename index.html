@@ -3,176 +3,636 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>影坊 Studio · AI 短剧桌面工作台下载</title>
-  <meta name="description" content="影坊 Studio — AI 短剧从剧本到成片的一体化桌面工作台。支持 Windows 64 位一键安装与增量在线热更新。" />
+  <title>影坊 Studio · AI 短剧从剧本到成片一体化桌面工作台</title>
+  <meta name="description" content="影坊 Studio — AI 短剧从剧本到成片的一体化桌面工作台。原文拆章、角色圣经、逐镜分镜、本地/云端生图生视频、配音导演与混音成片全链闭环；数据本地留存，支持约 5 MB 增量在线热更新。" />
+  <meta name="theme-color" content="#040508" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="影坊 Studio · AI 短剧一体化桌面工作台" />
+  <meta property="og:description" content="把整部短剧的制片厂装进本地桌面。支持本地/云 GPU/多 API 自由混搭、确认卡计费保护与 Ed25519 签名秒级热更新。" />
+  <meta property="og:image" content="./logo.png" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- 剧场环境光与微透视光栅 -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="spotlight-primary"></div>
+    <div class="spotlight-secondary"></div>
+    <div class="stage-grid"></div>
+    <div class="stage-grain"></div>
+  </div>
 
-  <header class="topbar">
+  <!-- 顶部毛玻璃导航栏 -->
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="./logo.png" alt="影坊 Studio" width="30" height="30" />
+      <a class="brand" href="#top" aria-label="影坊 Studio 回到顶部">
+        <img class="brand-logo" src="./logo.png" alt="影坊 Studio Logo" width="32" height="32" />
         <span class="brand-name">影坊 Studio</span>
-        <span id="nav-version" class="version-pill">读取版本…</span>
+        <span id="nav-version" class="version-pill mono">同步中…</span>
       </a>
+
       <nav class="nav-links" aria-label="主导航">
-        <a href="#changelog">更新日志</a>
-        <a href="#features">核心能力</a>
-        <a href="#quickstart">安装指引</a>
+        <a href="#showcase" data-nav="showcase">工作台</a>
+        <a href="#pipeline" data-nav="pipeline">九步管线</a>
+        <a href="#routes" data-nav="routes">模型生态</a>
+        <a href="#changelog" data-nav="changelog">发版中心</a>
+        <a href="#quickstart" data-nav="quickstart">安装与配置</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
       </nav>
+
+      <div class="topbar-actions">
+        <button id="cmd-open-btn" type="button" class="cmd-trigger" title="打开快速导航（Ctrl+K）" aria-label="打开快速导航">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>速查</span>
+          <kbd class="mono">Ctrl K</kbd>
+        </button>
+        <a id="nav-download-btn" class="btn-nav-cta" href="#top">下载桌面端</a>
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="切换移动端导航">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉导航 -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#showcase">交互工作台预览</a>
+        <a href="#pipeline">九步制片管线与能力</a>
+        <a href="#routes">模型与三条算力路线</a>
+        <a href="#changelog">实时发版与热更中心</a>
+        <a href="#quickstart">安装指引与设备要求</a>
+        <a href="#faq">常见问题 FAQ</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- =====================================================================
+         HERO · 银幕剧场居中巨幕
+         ===================================================================== -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="eyebrow">
-          <span class="dot" aria-hidden="true"></span>
-          <span>Windows 10 / 11（64 位）桌面端 · 内置在线热更新</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hero-eyebrow-text">Windows 10 / 11（64 位）桌面端 · 内置 Ed25519 增量热更</span>
         </div>
 
         <h1 class="hero-title">
-          AI 短剧从剧本到成片的<br />一体化桌面工作台
+          把整部短剧的制片厂，<br />装进你的本地桌面
         </h1>
 
         <p class="hero-desc">
-          原文拆章、角色圣经、逐镜分镜、本地/云端生图生视频、全局音色配音与成片混音全流程闭环。数据本地留存，后续迭代软件内约 5 MB 自动增量热更，无需反复重装。
+          原文拆章、角色圣经与三视图设定、可视化镜表、本地/云端生图生视频、配音导演与混音成片全流程闭环。
+          数据 100% 留存本机，付费操作必经确认卡，后续迭代软件内约 5 MB 秒级热更。
         </p>
 
+        <!-- 主下载与次操作 -->
         <div class="hero-actions">
-          <a id="download-btn" class="btn btn-primary" href="#" rel="noopener">
-            <span class="btn-main">下载 Windows 安装包</span>
-            <span id="download-btn-sub" class="btn-sub">正在获取最新版本信息…</span>
+          <a id="download-btn" class="btn btn-primary disabled" href="#" rel="noopener">
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="btn-text">
+              <span id="download-btn-main" class="btn-main">下载 Windows 安装包</span>
+              <span id="download-btn-sub" class="btn-sub mono">正在从发布源获取最新版本…</span>
+            </span>
           </a>
-          <a class="btn btn-secondary" href="#changelog">查看更新日志</a>
+
+          <a class="btn btn-secondary" href="#changelog">
+            <span>查看更新日志</span>
+          </a>
+
+          <button id="copy-link-btn" type="button" class="btn btn-ghost" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>复制安装包直链</span>
+          </button>
         </div>
 
-        <p id="hot-update-hint" class="sync-hint" hidden></p>
-        <p id="status-error" class="status-warn" hidden></p>
+        <!-- 跨平台访问提示（macOS / Linux / 移动端自动显示） -->
+        <div id="os-hint" class="status-banner info" hidden></div>
+        <!-- 首装包与最新热更协同提示 -->
+        <div id="hot-update-hint" class="status-banner accent" hidden></div>
+        <!-- 发布源异常提示 -->
+        <div id="status-error" class="status-banner warn" hidden></div>
 
-        <ul class="trust-row">
-          <li><strong>本地隐私留存</strong><span>SQLite 项目库与素材留在你本机</span></li>
-          <li><strong>增量热更</strong><span>代码迭代仅 ~5 MB，升级前自动备份数据库</span></li>
-          <li><strong>开箱即用</strong><span>内置 Node / FFmpeg 运行时，免配置环境</span></li>
+        <!-- 四项核心事实指标带 -->
+        <ul class="hero-metrics" aria-label="核心特性指标">
+          <li>
+            <strong class="mono">100% 本地</strong>
+            <span>SQLite 项目库与素材落本机</span>
+          </li>
+          <li>
+            <strong id="metric-hot-size" class="mono">~5 MB</strong>
+            <span>代码层增量热更 · 60s 失败回滚</span>
+          </li>
+          <li>
+            <strong class="mono">确认卡守门</strong>
+            <span>预检不开机 · 付费动作必经授权</span>
+          </li>
+          <li>
+            <strong id="metric-runtime" class="mono">开箱即用</strong>
+            <span>内置 Node + FFmpeg 免配环境</span>
+          </li>
         </ul>
-      </div>
-    </section>
 
-    <section id="changelog" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>当前版本与更新日志</h2>
-          <span id="sync-badge" class="sync-badge">实时同步自发布源</span>
-        </div>
+        <!-- =================================================================
+             FLOATING FLAGSHIP THEATER WORKBENCH SHOWCASE
+             ================================================================= -->
+        <div id="showcase" class="theater-stage reveal">
+          <div class="stage-glow-ring" aria-hidden="true"></div>
+          <div class="app-window">
+            <!-- 窗口顶栏 -->
+            <div class="app-titlebar">
+              <div class="app-win-left">
+                <span class="win-dots" aria-hidden="true">
+                  <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+                </span>
+                <img class="app-mini-logo" src="./logo.png" alt="" width="18" height="18" />
+                <span class="app-win-title mono">影坊 Studio · 《雨夜洗车行》 · EP01（交互界面示意）</span>
+              </div>
+              <div class="app-win-right mono">
+                <span class="rec-pill"><i class="rec-dot"></i>24fps · 00:01:14:08</span>
+                <span class="res-pill">16:9 / 9:16</span>
+              </div>
+            </div>
 
-        <div class="release-card">
-          <div class="release-meta-grid">
-            <div class="meta-item">
-              <span class="meta-label">最新在线版本</span>
-              <strong id="meta-latest-version" class="meta-value accent">—</strong>
+            <!-- 5 模块交互切换条 -->
+            <div class="app-tabs" role="tablist" aria-label="切换工作台预览模块">
+              <button type="button" class="app-tab active" role="tab" aria-selected="true" data-stage="bible">
+                <span class="mono">01</span> 圣经与身份锁
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-stage="assets">
+                <span class="mono">02</span> 资产与三视图
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-stage="shotlist">
+                <span class="mono">03</span> 镜表与首帧 VQA
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-stage="agent">
+                <span class="mono">04</span> 制片助理确认卡
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-stage="post">
+                <span class="mono">05</span> 配音导演与成片
+              </button>
             </div>
-            <div class="meta-item">
-              <span class="meta-label">发布时间</span>
-              <strong id="meta-built-at" class="meta-value">—</strong>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">安装包版本 / 体积</span>
-              <strong id="meta-installer-info" class="meta-value">—</strong>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">日常热更代码层</span>
-              <strong id="meta-hot-size" class="meta-value">—</strong>
+
+            <!-- 动态演示主体 -->
+            <div id="app-stage-body" class="app-stage-body" aria-live="polite"></div>
+
+            <!-- 窗口底栏状态遥测 -->
+            <div class="app-statusbar mono">
+              <div class="app-status-group">
+                <span class="status-led ok"></span>
+                <span id="demo-gpu-status">云 GPU 门卫：待机已关机 (￥0.00/h)</span>
+              </div>
+              <div class="app-status-group">
+                <span>本地数据库：studio.db</span>
+                <span class="sep">·</span>
+                <span class="text-cyan">14/14 镜已对齐</span>
+              </div>
             </div>
           </div>
-
-          <div class="notes-block">
-            <div class="notes-title">本次更新说明</div>
-            <pre id="release-notes" class="notes-body">正在从发布源同步更新日志…</pre>
-          </div>
-
-          <div id="checksum-row" class="checksum-row" hidden>
-            <div class="checksum-info">
-              <span class="checksum-label">安装包 SHA-256：</span>
-              <code id="meta-sha256" class="checksum-code">—</code>
-            </div>
-            <button id="copy-sha-btn" type="button" class="btn-inline">复制校验码</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>为长连贯 AI 短剧生产而设计</h2>
-          <span class="section-sub">从一章原文到可交付成片，每一步都可控、可复核</span>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-tag">01 · 剧本与圣经</div>
-            <h3>结构化拆章与资产设定</h3>
-            <p>导入原文自动抽取角色、场景、道具设定卡与跨集外观一致性约束，所有下游分镜引用单一真源。</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-tag">02 · 分镜与生图</div>
-            <h3>可视化镜表与多路由生图</h3>
-            <p>逐镜编排机位、景别、对白与首帧参考策略，支持本地生图、云 GPU 与多家 API 灵活切换。</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-tag">03 · 视频与后期</div>
-            <h3>云端生视频、配音与混音</h3>
-            <p>接入云 GPU MiniMax H3 与多档视频 API；内置全局音色库、字幕节奏与 BGM 混音导出成片。</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-tag">04 · 安全与热更</div>
-            <h3>Ed25519 验签与失败自动回滚</h3>
-            <p>客户端启动与定时静默检查更新，有活动任务不强停；升级前自动备份数据库，异常 60 秒自动回滚。</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <section id="quickstart" class="section">
+    <!-- =====================================================================
+         SECTION 1 · 九步制片管线 + 不对称玻璃 Bento 能力矩阵
+         ===================================================================== -->
+    <section id="pipeline" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <h2>三步快速安装</h2>
-          <span class="section-sub">推荐 Windows 10 / 11 64 位，预留 2 GB 以上可用磁盘空间</span>
+          <div>
+            <div class="section-kicker mono">01 / END-TO-END PRODUCTION PIPELINE</div>
+            <h2>九步闭环制片线，告别抽盲盒式出片</h2>
+          </div>
+          <p class="section-desc">
+            从一章原文到可交付 H.264 成片，每个阶段产出的结构化真源被下游严格继承；点击下方任意环节查看输入输出与质量护栏。
+          </p>
+        </div>
+
+        <!-- 交互式 9 步流水线轨道 -->
+        <div class="pipeline-shell glass-card">
+          <div id="pipeline-steps" class="pipeline-rail" role="tablist" aria-label="九步制片流程"></div>
+          <div id="pipeline-detail" class="pipeline-detail" aria-live="polite"></div>
+        </div>
+
+        <!-- 不对称旗舰 Bento Grid -->
+        <div class="bento-grid">
+          <article class="glass-card bento-card span-7">
+            <div class="card-meta-row">
+              <span class="tag-pill sapphire mono">唯一制片助理 · Agent</span>
+              <span class="meta-hint mono">原生 Function Calling</span>
+            </div>
+            <h3>自然语言驱动全链作业，绝不静默乱扣费</h3>
+            <p>
+              由唯一制片助理按阶段自动统筹编剧、资产与分镜子助理协作；任何触发算力或付费接口的批量生产前必出「确认卡」，清晰呈现默认模型路线、范围与费用预估。支持对单条设定图、变体、首帧或视频随时换新种子直连重抽，并保留全部历史版本任选。
+            </p>
+            <div class="chip-row mono">
+              <span>干跑防漂移 plan_hash</span>
+              <span>VLM 识图诊断自动改词</span>
+              <span>单条直连抽卡留史</span>
+              <span>重启只恢复轮询不重复下单</span>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card span-5">
+            <div class="card-meta-row">
+              <span class="tag-pill cyan mono">单一事实源</span>
+              <span class="meta-hint mono">跨集防穿帮</span>
+            </div>
+            <h3>角色、光向与道具全程锁定</h3>
+            <p>
+              角色三视图、场景平面光向、道具归属与状态变体统一入库引用；系统级约束 180° 轴线与反打光向换边，并严格区分真人、国漫、3D 与水墨画风，不篡改原定视觉风格。
+            </p>
+            <div class="mini-stat-pair">
+              <div class="mini-stat">
+                <span class="label">画幅适配</span>
+                <strong>16:9 横屏 / 9:16 竖屏</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="label">资产保护</span>
+                <strong>已过检首帧默认锁定</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card span-5">
+            <div class="card-meta-row">
+              <span class="tag-pill cyan mono">广播级后期</span>
+              <span class="meta-hint mono">-16.5 LUFS 响度对齐</span>
+            </div>
+            <h3>全局音色库 + LLM 配音导演 + 混音</h3>
+            <p>
+              跨项目复用全局音色库，结合整场语境潜台词驱动角色语气节奏；支持跨镜对白、画外音与内心独白混响、逐镜响度平滑、换场环境底噪过渡与用户自定义 BGM 曲库，成片落盘自动转码 H.264 即可直接播放交付。
+            </p>
+          </article>
+
+          <article class="glass-card bento-card span-7">
+            <div class="card-meta-row">
+              <span class="tag-pill green mono">工程级桌面底座</span>
+              <span class="meta-hint mono">Ed25519 + 60s 回滚</span>
+            </div>
+            <h3>三层隔离热更新，断电与异常都能自愈</h3>
+            <p>
+              将代码层（~5 MB）、依赖层与工作流环境包解耦发布，客户端定时静默检查更新且遇活动任务绝不强停；升级前自动完整备份 SQLite 数据库，若新版启动异常 60 秒内自动无缝回滚上一稳定版本，彻底消除「重装丢数据」焦虑。
+            </p>
+            <div class="chip-row mono">
+              <span>内置 Node.js + FFmpeg</span>
+              <span>升级前自动备份 DB</span>
+              <span>本地一键打开素材目录</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 · 三条算力与模型生态路线（交互切换）
+         ===================================================================== -->
+    <section id="routes" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker mono">02 / COMPUTE & MODEL ECOSYSTEM</div>
+            <h2>按设备与预算，自由混搭三条生产路线</h2>
+          </div>
+          <div class="route-tabs" role="tablist" aria-label="选择算力路线">
+            <button type="button" class="route-tab active" role="tab" aria-selected="true" data-route="api">零显卡 API 路线</button>
+            <button type="button" class="route-tab" role="tab" aria-selected="false" data-route="cloud">云 GPU 5090 路线</button>
+            <button type="button" class="route-tab" role="tab" aria-selected="false" data-route="local">本机显卡本地生图</button>
+          </div>
+        </div>
+
+        <div id="route-panel" class="glass-card route-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 · 实时发版中心、三层热更剖析与 SHA-256 校验工坊
+         ===================================================================== -->
+    <section id="changelog" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker mono">03 / LIVE RELEASE CENTER & INTEGRITY LAB</div>
+            <h2>当前版本、更新日志与热更透明看板</h2>
+          </div>
+          <span id="sync-badge" class="sync-badge mono">正在连接发布源…</span>
+        </div>
+
+        <div class="release-layout">
+          <!-- 左栏：最新版本信息 + 结构化更新日志 + 历史里程碑 -->
+          <div class="glass-card release-notes-card">
+            <div class="release-head-bar">
+              <div class="release-ver-wrap">
+                <strong id="meta-latest-version" class="release-ver mono">—</strong>
+                <span class="tag-pill sapphire">最新在线版</span>
+                <span id="meta-sig-badge" class="tag-pill green mono" hidden>✓ Ed25519 已验签</span>
+              </div>
+              <div class="release-time-wrap mono">
+                <span id="meta-built-at">—</span>
+                <span id="meta-git-short" class="git-chip" hidden></span>
+              </div>
+            </div>
+
+            <div class="notes-section">
+              <div class="sub-label">本次更新说明</div>
+              <!-- 保留 id="release-notes" 满足自动化契约测试 -->
+              <div id="release-notes" class="notes-container">正在从腾讯云 COS 同步最新更新日志…</div>
+            </div>
+
+            <!-- 历史里程碑时间线 -->
+            <div class="history-section">
+              <button id="history-toggle" type="button" class="history-toggle" aria-expanded="false" aria-controls="history-list">
+                <span>近期历史版本里程碑</span>
+                <span id="history-chevron" class="mono">展开 ▾</span>
+              </button>
+              <div id="history-list" class="history-list" hidden></div>
+            </div>
+          </div>
+
+          <!-- 右栏：三层热更剖析 + SHA-256 校验工坊（含本地拖入验真） -->
+          <div class="release-side-col">
+            <div class="glass-card layers-card">
+              <div class="card-meta-row">
+                <span class="sub-label">三层增量热更包实测体积</span>
+                <span id="meta-hot-size" class="mono text-cyan">—</span>
+              </div>
+
+              <div class="layer-bars">
+                <div class="layer-row">
+                  <div class="layer-row-head">
+                    <span><strong>code 代码层</strong> <em class="dim">日常迭代仅下此层</em></span>
+                    <span id="layer-code-size" class="mono text-sapphire">—</span>
+                  </div>
+                  <div class="bar-track"><div id="layer-code-bar" class="bar-fill sapphire" style="width: 18%"></div></div>
+                </div>
+
+                <div class="layer-row">
+                  <div class="layer-row-head">
+                    <span><strong>deps 依赖层</strong> <em class="dim">锁文件变更时增量同步</em></span>
+                    <span id="layer-deps-size" class="mono">—</span>
+                  </div>
+                  <div class="bar-track"><div id="layer-deps-bar" class="bar-fill muted" style="width: 52%"></div></div>
+                </div>
+
+                <div class="layer-row">
+                  <div class="layer-row-head">
+                    <span><strong>packs 环境层</strong> <em class="dim">工作流节点资产包</em></span>
+                    <span id="layer-packs-size" class="mono">—</span>
+                  </div>
+                  <div class="bar-track"><div id="layer-packs-bar" class="bar-fill muted" style="width: 28%"></div></div>
+                </div>
+              </div>
+
+              <div class="release-kv-grid">
+                <div class="kv-box">
+                  <span class="label">首装包版本 / 体积</span>
+                  <strong id="meta-installer-info" class="mono">—</strong>
+                </div>
+                <div class="kv-box">
+                  <span class="label">内置 Node 运行时</span>
+                  <strong id="meta-runtime-info" class="mono">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHA-256 完整性校验工坊 -->
+            <div id="checksum-row" class="glass-card checksum-card" hidden>
+              <div class="checksum-top">
+                <span class="sub-label">安装包完整性校验（SHA-256）</span>
+                <div class="checksum-target-switch" role="group" aria-label="切换校验目标文件">
+                  <button type="button" class="mini-switch active" data-hash-target="zip">.zip 压缩包</button>
+                  <button type="button" class="mini-switch" data-hash-target="exe" id="switch-exe-hash" hidden>.exe 安装程序</button>
+                </div>
+              </div>
+
+              <div class="checksum-box">
+                <code id="meta-sha256" class="checksum-code mono">—</code>
+              </div>
+
+              <div class="checksum-actions">
+                <button id="copy-sha-btn" type="button" class="btn-inline">复制哈希</button>
+                <button id="copy-ps-btn" type="button" class="btn-inline">复制 PowerShell 校验命令</button>
+              </div>
+
+              <!-- 浏览器本地零上传文件验真区 -->
+              <div id="verify-dropzone" class="verify-dropzone" tabindex="0" role="button" aria-label="拖入或选择已下载的安装包进行本地 SHA-256 核对">
+                <input id="verify-file-input" type="file" accept=".zip,.exe" hidden />
+                <div class="verify-drop-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>拖入或选择已下载的 <code>.zip</code> / <code>.exe</code> 浏览器本地核对</span>
+                </div>
+                <div id="verify-result" class="verify-result mono">全程本机离线计算，绝不上传文件</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 · 三步快速安装 + 设备配置矩阵
+         ===================================================================== -->
+    <section id="quickstart" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker mono">04 / QUICKSTART & SYSTEM REQUIREMENTS</div>
+            <h2>三步快速安装与运行配置参考</h2>
+          </div>
+          <p class="section-desc">
+            无需安装 Python、Node.js 或 FFmpeg，所有基础运行时均已封装在桌面安装包内。
+          </p>
         </div>
 
         <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num">1</span>
-            <h3>下载并解压</h3>
-            <p>点击顶部按钮下载 <code>.zip</code> 安装包，右键选择「全部解压缩」得到安装向导 <code>.exe</code>。</p>
+          <li class="glass-card step-card">
+            <span class="step-num mono">01</span>
+            <h3>下载并解压首装包</h3>
+            <p>点击顶部按钮下载标准 <code class="mono">.zip</code> 封装包，右键选择「全部解压缩」即可得到安装向导 <code class="mono">.exe</code>。</p>
           </li>
-          <li class="step-card">
-            <span class="step-num">2</span>
-            <h3>运行安装向导</h3>
-            <p>双击安装程序选择目录并完成安装，桌面会自动生成快捷方式。首次运行如遇 Windows SmartScreen 提示，点击「<strong>更多信息 → 仍要运行</strong>」即可。</p>
+
+          <li class="glass-card step-card">
+            <span class="step-num mono">02</span>
+            <h3>运行安装向导（SmartScreen 指引）</h3>
+            <p>双击安装程序选择目录并自动生成桌面快捷方式。首次运行若遇 Windows SmartScreen 蓝色拦截弹窗，点击「<strong>更多信息 → 仍要运行</strong>」即可正常安装。</p>
           </li>
-          <li class="step-card">
-            <span class="step-num">3</span>
-            <h3>后续应用内秒级热更</h3>
-            <p>之后每次版本迭代无需回网站重下大包，打开软件后顶部会提示新版本与更新日志，点击「立即更新」即可在数秒内完成升级。</p>
+
+          <li class="glass-card step-card">
+            <span class="step-num mono">03</span>
+            <h3>后续应用内 5 MB 秒级热更</h3>
+            <p>之后每次版本迭代无需回网站重下大包；启动软件后顶部会自动展示更新日志横幅，点击「立即更新」数秒完成升级，无感衔接继续创作。</p>
           </li>
         </ol>
+
+        <div class="reqs-grid">
+          <div class="glass-card req-card">
+            <div class="req-head">
+              <span class="tag-pill sapphire mono">基础运行环境</span>
+              <span class="req-sub">适用于 API 路线与云 GPU 路线</span>
+            </div>
+            <dl class="req-list">
+              <div><dt>操作系统</dt><dd>Windows 10 / 11（64 位）</dd></div>
+              <div><dt>内存与存储</dt><dd>8 GB RAM 及以上 · 预留 ≥ 2 GB 磁盘</dd></div>
+              <div><dt>本地显卡</dt><dd>普通核显即可，无需独立显卡</dd></div>
+              <div><dt>环境依赖</dt><dd>免配置，内置 Node.js 与 FFmpeg</dd></div>
+            </dl>
+          </div>
+
+          <div class="glass-card req-card">
+            <div class="req-head">
+              <span class="tag-pill cyan mono">本地生图进阶（可选）</span>
+              <span class="req-sub">适用于本机免费离线抽设定图与首帧</span>
+            </div>
+            <dl class="req-list">
+              <div><dt>推荐显卡</dt><dd>NVIDIA RTX 12 GB+ 显存显卡</dd></div>
+              <div><dt>托管方式</dt><dd>软件内独立目录一键安装、校验与修复</dd></div>
+              <div><dt>磁盘空间</dt><dd>额外预留 ≥ 25 GB 存放本地生图权重</dd></div>
+              <div><dt>混合调度</dt><dd>可随时在本地 / 云 GPU / API 间自由切换</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 · 常见问题 FAQ 手风琴
+         ===================================================================== -->
+    <section id="faq" class="section reveal">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker mono">05 / FREQUENTLY ASKED QUESTIONS</div>
+            <h2>常见问题与安全说明</h2>
+          </div>
+        </div>
+
+        <div class="glass-card faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>为什么运行安装包时 Windows SmartScreen 会弹出安全提示？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              独立发行的桌面软件在尚未累计足够微软信誉分或商业 EV 代码签名证书前，Windows Defender SmartScreen 会对未知发布者弹出通用提醒。你可以使用本页上方「SHA-256 校验工坊」复制 PowerShell 命令或直接把下载文件拖入网页本地核对哈希，确认与官方发布源完全一致后点击「更多信息 → 仍要运行」即可安全安装。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>我的小说原文、剧本、设定图和成片会上传到官方服务器吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              不会。影坊 Studio 采用 100% 本地 SQLite 数据库与本机素材目录存储，不设中心云端内容库。仅在你主动发起生成操作时，才通过你自行配置的 API Key 或你个人账户下的云 GPU 实例发起推理请求。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>会不会在后台偷偷开机扣云 GPU 费，或者重复提交扣多次 API 费用？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              系统层面设有四道硬红线：① 只读预检绝不触发云 GPU 开机；② 任何产生费用的批量生产均须经制片助理「确认卡」明示路线与费用预估，由你点选授权后才执行；③ 云 GPU 任务空闲后自动触发安全关机；④ 服务异常重启后，对已有云端任务号只恢复轮询，绝不重复提交。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>软件内增量热更新会打断正在跑的视频任务或损坏本地数据吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              不会。当检测到存在活动生成任务时，更新器不会强停重载；执行升级前会自动完整备份本地 SQLite 数据库，且热更清单与分层压缩包全程经 Ed25519 非对称加密验签。若极少数情况下新版启动失败，启动器将在 60 秒内自动回滚至上一稳定版本。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>电脑没有独立显卡（或只有轻薄本）能正常制作整集短剧吗？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              完全可以。影坊 Studio 支持三条生产路线自由切换：无独显轻薄本可直接使用「零显卡 API 路线」（Gemini / OpenAI / Seedream + MiniMax / Kling 等接口）或「云 GPU 5090 金镜像路线」，本机仅负责轻量界面展示、本地数据库与 FFmpeg 混音封装。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>为什么下载的首装包版本号有时略低于最新在线版本号？</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              为了避免每次小功能优化或缺陷修复都让你重新下载 300+ MB 完整安装包，日常更新通过约 5 MB 的「代码层增量包」发布。安装首装包并打开软件后，应用会自动拉取最新热更层并在数秒内升级到最新在线版本。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CLOSING CTA · 剧场收口
+         ===================================================================== -->
+    <section class="section closing-section reveal">
+      <div class="container">
+        <div class="closing-card glass-card">
+          <div class="closing-glow" aria-hidden="true"></div>
+          <img class="closing-logo" src="./logo.png" alt="影坊 Studio" width="52" height="52" />
+          <h2>准备好制作你的下一部高连贯 AI 短剧了吗？</h2>
+          <p>下载 Windows 桌面工作台，让剧本、角色资产、镜表、画面与配音在一条受控流水线中自然衔接。</p>
+          <div class="closing-actions">
+            <a id="footer-download-btn" class="btn btn-primary disabled" href="#" rel="noopener">
+              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="btn-text">
+                <span class="btn-main">立即下载影坊 Studio</span>
+                <span id="footer-download-sub" class="btn-sub mono">同步最新版本信息…</span>
+              </span>
+            </a>
+            <a class="btn btn-secondary" href="#quickstart">查看安装指引</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 影坊 Studio</span>
-      <span class="footer-note">本页版本信息与更新日志由发布源自动同步</span>
+      <div class="footer-left">
+        <strong>© 2026 影坊 Studio</strong>
+        <span class="sep">·</span>
+        <span>AI 短剧从剧本到成片一体化桌面工作台</span>
+      </div>
+      <div class="footer-right mono">
+        <span id="footer-sync-meta">发布源：COS ap-shanghai</span>
+        <a href="#top" class="back-top-link">回到顶部 ↑</a>
+      </div>
     </div>
   </footer>
+
+  <!-- 快速命令面板（Ctrl+K / ⌘K） -->
+  <div id="cmd-modal" class="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+    <div class="cmd-backdrop" data-cmd-close></div>
+    <div class="cmd-dialog glass-card">
+      <div class="cmd-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="text" placeholder="输入关键词跳转区块或执行快捷操作（如：下载、SHA、算力、FAQ）…" autocomplete="off" />
+        <button type="button" class="cmd-esc mono" data-cmd-close>ESC</button>
+      </div>
+      <div id="cmd-title" class="sr-only">快捷操作面板</div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js" defer></script>
 </body>
