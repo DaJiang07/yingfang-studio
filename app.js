@@ -10,6 +10,9 @@ const state = {
   downloadHref: '',
   hashTarget: 'zip',
   demoSeed: 482910,
+  demoSeeds: [482910],
+  demoActiveSeedIdx: 0,
+  demoAgentStatus: 'pending',
   publicOffer: null,
 };
 
@@ -184,7 +187,7 @@ function applyOsHint() {
 }
 
 // =========================================================================
-// 2. 交互式旗舰工作台预览（Hero Theater Showcase）
+// 2. 交互式旗舰工作台预览（高保真非编导演工作台）
 // =========================================================================
 function renderWorkbenchStage(stageKey) {
   const body = $('app-stage-body');
@@ -197,29 +200,71 @@ function renderWorkbenchStage(stageKey) {
 
   if (stageKey === 'bible') {
     body.innerHTML = `
-      <div class="demo-grid-2">
-        <div class="demo-card highlight">
-          <div class="demo-head mono">
-            <span class="text-cyan">BIBLE · 故事脊梁与必留清单</span>
-            <span class="tag-pill green">结构校验通过</span>
+      <div class="ws-split">
+        <div class="ws-pane">
+          <div class="ws-pane-head mono">
+            <span class="text-teal">BIBLE · 故事脊梁与必留清单</span>
+            <span class="badge-chip ok">结构校验通过</span>
           </div>
-          <h4 class="demo-title">第 1 集 · 雨夜不速之客</h4>
-          <p class="demo-desc">原文自动拆分为 3 场戏，抽取核心悬念「浸湿牛皮信封」与 2 条必留台词，防止改编丢关键线索。</p>
-          <div class="demo-action-bar mono">
-            <span>因果链节点：6/6 闭合</span>
-            <span class="text-cyan">单一真源已落库</span>
+          <h4 class="ws-pane-title">第 1 集 · 雨夜不速之客</h4>
+          <div class="causal-chain">
+            <div class="scene-node">
+              <span class="scene-code mono">SC-01</span>
+              <span class="scene-text">暴雨夜自助洗车行，卷帘门留出半尺缝隙</span>
+              <span class="scene-lock mono">开场定调</span>
+            </div>
+            <div class="scene-node">
+              <span class="scene-code mono">SC-02</span>
+              <span class="scene-text">陈默在后座缝隙拾获「浸湿牛皮信封」</span>
+              <span class="scene-lock mono">必留线索</span>
+            </div>
+            <div class="scene-node climax">
+              <span class="scene-code mono">SC-03</span>
+              <span class="scene-text">门外黑伞停驻，霓虹映出陌生皮鞋轮廓</span>
+              <span class="scene-lock mono">集尾钩子</span>
+            </div>
+          </div>
+          <div class="ws-footer-bar mono">
+            <span>因果链节点：6/6 闭合 · 必留台词 2/2 锁定</span>
+            <span class="text-teal">单一真源已落库</span>
           </div>
         </div>
-        <div class="demo-card">
-          <div class="demo-head mono">
-            <span class="text-sapphire">IDENTITY · 全剧身份裁决表</span>
-            <span class="meta-hint">跨章别名归并</span>
+
+        <div class="ws-pane">
+          <div class="ws-pane-head mono">
+            <span class="text-tg">IDENTITY · 全剧身份裁决表</span>
+            <span>跨章别名归并</span>
           </div>
-          <h4 class="demo-title">3 位角色 · 0 同名冲突</h4>
-          <p class="demo-desc">「老陈」「洗车工」「陈默」自动归并为唯一实体 <code>CHAR-01</code>；所有下游剧本、资产与配音音色绑定同一 ID。</p>
-          <div class="demo-action-bar mono">
-            <span>CHAR-01 陈默 · 青年男低沉</span>
-            <span class="text-sapphire">音色已绑定</span>
+          <h4 class="ws-pane-title">3 位角色 · 0 同名冲突</h4>
+          <div class="alias-merge-box">
+            <div class="alias-flow mono">
+              <span class="alias-pill">老陈</span>
+              <span class="alias-pill">洗车工</span>
+              <span class="alias-pill">陈默</span>
+              <span class="alias-arrow">→</span>
+              <span class="badge-chip tg">CHAR-01</span>
+            </div>
+            <div class="entity-card">
+              <div class="entity-avatar" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="11.5" r="5" stroke="#efebe5" stroke-width="1.5"/>
+                  <path d="M6.5 27c1.6-4.8 5.2-7.5 9.5-7.5s7.9 2.7 9.5 7.5" stroke="#ff9f45" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="18.2" y1="10" x2="20.4" y2="11.2" stroke="#5fc6be" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="entity-info">
+                <strong>陈默 · 主角（洗车行夜班工）</strong>
+                <span class="mono">音色已绑定：青年男低沉 · 语气克制</span>
+              </div>
+            </div>
+            <div class="mini-roster mono">
+              <div class="roster-chip"><span>CHAR-02 陌生黑伞客</span><span class="text-teal">待出场</span></div>
+              <div class="roster-chip"><span>PROP-01 牛皮信封</span><span class="text-tg">已归属</span></div>
+            </div>
+          </div>
+          <div class="ws-footer-bar mono">
+            <span>下游剧本、资产与配音统一引用实体 ID</span>
+            <span class="text-ok">ID 锁定</span>
           </div>
         </div>
       </div>
@@ -229,30 +274,97 @@ function renderWorkbenchStage(stageKey) {
 
   if (stageKey === 'assets') {
     body.innerHTML = `
-      <div class="demo-grid-2">
-        <div class="demo-card highlight">
-          <div class="demo-head mono">
-            <span class="text-cyan">CHAR-01 · 角色设定卡 & 变体</span>
-            <span class="tag-pill green">三视图已定版</span>
+      <div class="ws-split even">
+        <div class="ws-pane">
+          <div class="ws-pane-head mono">
+            <span class="text-teal">CHAR-01 · 三视图定版 &amp; 雨湿变体</span>
+            <span class="badge-chip ok">主图已锁定</span>
           </div>
-          <h4 class="demo-title">陈默 · 深灰防水围裙（雨湿状态变体）</h4>
-          <p class="demo-desc">左眉尾淡疤、袖口微湿；设定卡主图与雨湿变体作为下游全部首帧的唯一外观参考。</p>
-          <div class="turnaround-row mono">
-            <div class="turnaround-slot locked">正面定版</div>
-            <div class="turnaround-slot">侧面视图</div>
-            <div class="turnaround-slot">背面视图</div>
+          <h4 class="ws-pane-title">陈默 · 深灰防水围裙（雨湿状态变体）</h4>
+          <div class="turnaround-plates mono">
+            <div class="plate-slot locked">
+              <svg class="plate-svg" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+                <line x1="8" y1="14" x2="72" y2="14" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="32" x2="72" y2="32" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="64" x2="72" y2="64" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="40" y1="8" x2="40" y2="88" stroke="rgba(95,198,190,0.14)"/>
+                <path d="M35 16c0-4 2.2-6 5-6s5 2 5 6c0 3.2-1.8 6-5 6s-5-2.8-5-6Z" fill="#232128" stroke="#5fc6be" stroke-width="1.2"/>
+                <path d="M37 22v4l-11 4-2 22 4 1 2-15v26h20V38l2 15 4-1-2-22-11-4v-4" fill="#24222a" stroke="#efebe5" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M32 32h16l1 29H31l1-29Z" fill="rgba(95,198,190,0.14)" stroke="#5fc6be" stroke-width="1"/>
+                <path d="M34 64l-1 22M46 64l1 22" stroke="#a59f96" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="plate-label">正面 · 定版</span>
+            </div>
+            <div class="plate-slot">
+              <svg class="plate-svg" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+                <line x1="8" y1="14" x2="72" y2="14" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="32" x2="72" y2="32" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="64" x2="72" y2="64" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <path d="M36 16c0-4 2.4-6 5.2-6 2.8 0 4.8 2 4.8 5.8 0 2.5-1 4.2-2.6 5.2l-1 1.4-4.4-.4c-1.3-1.2-2-3.3-2-6Z" fill="#232128" stroke="#a59f96" stroke-width="1.1"/>
+                <path d="M37 23l-4 7-1 22 3 12h11l1-24-3-14-3-3h-4Z" fill="#222028" stroke="#a59f96" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M39 64l1 22M42 64l-2 22" stroke="#8e887f" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span class="plate-label">左侧视图</span>
+            </div>
+            <div class="plate-slot">
+              <svg class="plate-svg" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+                <line x1="8" y1="14" x2="72" y2="14" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="32" x2="72" y2="32" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <line x1="8" y1="64" x2="72" y2="64" stroke="rgba(255,240,220,0.08)" stroke-dasharray="2 2"/>
+                <path d="M35 16c0-4 2.2-6 5-6s5 2 5 6c0 3.2-1.8 6-5 6s-5-2.8-5-6Z" fill="#1e1c22" stroke="#a59f96" stroke-width="1.1"/>
+                <path d="M37 22v4l-11 4-2 22 4 1 2-15v26h20V38l2 15 4-1-2-22-11-4v-4" fill="#201e25" stroke="#a59f96" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M31 44h18" stroke="#ff9f45" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <path d="M34 64l-1 22M46 64l1 22" stroke="#8e887f" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="plate-label">背面视图</span>
+            </div>
+          </div>
+          <div class="ws-footer-bar mono">
+            <span class="palette-strip">
+              <span>主色锁</span>
+              <i class="swatch" style="background:#262930"></i>
+              <i class="swatch" style="background:#56626a"></i>
+              <i class="swatch" style="background:#c47a3f"></i>
+            </span>
+            <span class="text-teal">下游全镜唯一参考源</span>
           </div>
         </div>
-        <div class="demo-card">
-          <div class="demo-head mono">
-            <span class="text-sapphire">SCENE-02 · 空间光向与道具锁</span>
-            <span class="tag-pill sapphire">3 槽参考对齐</span>
+
+        <div class="ws-pane">
+          <div class="ws-pane-head mono">
+            <span class="text-tg">SCENE-02 · 俯视平面光向与 180° 轴线</span>
+            <span class="badge-chip tg">3 槽参考对齐</span>
           </div>
-          <h4 class="demo-title">老城自助洗车行 · 室内四墙平面锁</h4>
-          <p class="demo-desc">冷白顶灯 + 左侧卷帘门外街道橘红霓虹；反打镜头自动翻转主光朝向，道具刻字归属不漂移。</p>
-          <div class="demo-action-bar mono">
-            <span>已绑定道具：牛皮信封 / 黑伞 / 卷帘门</span>
-            <span class="text-cyan">0 穿帮告警</span>
+          <h4 class="ws-pane-title">老城自助洗车行 · 室内四墙平面锁</h4>
+          <div class="floorplan-wrap">
+            <svg class="floorplan-svg" viewBox="0 0 360 156" fill="none" aria-hidden="true">
+              <rect x="26" y="14" width="308" height="128" rx="4" fill="#151418" stroke="rgba(255,240,220,0.22)" stroke-width="1.5"/>
+              <line x1="26" y1="36" x2="26" y2="118" stroke="#ff9f45" stroke-width="3.5"/>
+              <polygon points="28,38 148,18 148,136 28,116" fill="url(#neonSpill)"/>
+              <rect x="148" y="34" width="110" height="8" rx="2" fill="rgba(95,198,190,0.32)" stroke="#5fc6be" stroke-width="1"/>
+              <line x1="88" y1="84" x2="262" y2="84" stroke="rgba(255,240,220,0.25)" stroke-dasharray="4 4"/>
+              <path d="M126 112 C160 124, 206 124, 236 108" stroke="#5fc6be" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <circle cx="192" cy="82" r="9" fill="#232128" stroke="#efebe5" stroke-width="1.5"/>
+              <text x="192" y="103" text-anchor="middle" fill="#efebe5" font-size="9" font-family="monospace">CHAR-01</text>
+              <circle cx="96" cy="82" r="6" fill="rgba(255,159,69,0.2)" stroke="#ff9f45" stroke-width="1.2"/>
+              <text x="96" y="69" text-anchor="middle" fill="#ff9f45" font-size="9" font-family="monospace">黑伞 · 门外</text>
+              <polygon points="140,130 151,124 151,136" fill="#5fc6be"/>
+              <text x="158" y="133" fill="#5fc6be" font-size="9" font-family="monospace">CAM-A 正打</text>
+              <polygon points="244,50 232,43 232,57" fill="#ff9f45"/>
+              <text x="252" y="53" fill="#ff9f45" font-size="9" font-family="monospace">CAM-B 反打</text>
+              <text x="36" y="28" fill="#ff9f45" font-size="9" font-family="monospace">左暖光 3200K</text>
+              <text x="266" y="28" fill="#5fc6be" font-size="9" font-family="monospace">顶冷光 5600K</text>
+              <defs>
+                <linearGradient id="neonSpill" x1="28" y1="78" x2="148" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ff9f45" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#ff9f45" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="ws-footer-bar mono">
+            <span>道具归属：牛皮信封 / 黑伞 / 卷帘门</span>
+            <span class="text-ok">0 穿帮告警</span>
           </div>
         </div>
       </div>
@@ -261,82 +373,228 @@ function renderWorkbenchStage(stageKey) {
   }
 
   if (stageKey === 'shotlist') {
+    const activeSeed = state.demoSeeds[state.demoActiveSeedIdx] || state.demoSeed;
+    const warmShift = (activeSeed % 3 === 0) ? '#ff9f45' : (activeSeed % 3 === 1 ? '#f28b50' : '#ffb86c');
+    const rimShift = (activeSeed % 2 === 0) ? '#5fc6be' : '#73d2c9';
+    const verBtns = state.demoSeeds.map((sd, idx) => `
+      <button type="button" class="ver-btn mono${idx === state.demoActiveSeedIdx ? ' active' : ''}" data-seed-idx="${idx}">v${idx + 1}</button>
+    `).join('');
+
     body.innerHTML = `
-      <div class="shot-list">
-        <div class="shot-row active-shot">
-          <div>
-            <div class="shot-row-meta mono">SHOT 04 · 中近景 MCU · 缓推 3.6s · seed ${state.demoSeed}</div>
-            <div class="shot-row-text">陈默俯身拾起车座下浸湿的牛皮信封，警觉抬头望向半开的卷帘门缝</div>
+      <div class="monitor-layout">
+        <div class="cinema-frame">
+          <div class="cinema-viewport">
+            <svg viewBox="0 0 480 270" fill="none" aria-hidden="true">
+              <rect width="480" height="270" fill="#0b0c10"/>
+              <!-- 洗车房建筑纵深与卷帘门半开缝隙 -->
+              <rect x="0" y="0" width="168" height="122" fill="#131419"/>
+              <g stroke="rgba(255,240,220,0.08)" stroke-width="1">
+                <line x1="0" y1="22" x2="168" y2="22"/><line x1="0" y1="42" x2="168" y2="42"/>
+                <line x1="0" y1="62" x2="168" y2="62"/><line x1="0" y1="82" x2="168" y2="82"/>
+                <line x1="0" y1="102" x2="168" y2="102"/>
+              </g>
+              <rect x="0" y="120" width="168" height="4" fill="#2b2830"/>
+              <!-- 门缝外雨夜街灯暖橙光束切入室内 -->
+              <polygon points="0,124 168,124 270,270 0,270" fill="url(#rainGlow)"/>
+              <polygon points="12,124 156,124 218,270 0,270" fill="url(#rainCore)"/>
+              <!-- 门外黑色雨伞轮廓 -->
+              <path d="M36 178 C52 154, 108 154, 124 178 Z" fill="#0d0d11" stroke="${warmShift}" stroke-opacity="0.45" stroke-width="1"/>
+              <line x1="80" y1="178" x2="80" y2="218" stroke="#1d1c22" stroke-width="2"/>
+              <!-- 室内冷白日光灯管与右侧建筑立柱 -->
+              <rect x="234" y="20" width="154" height="4" rx="2" fill="${rimShift}" opacity="0.78"/>
+              <ellipse cx="310" cy="48" rx="135" ry="38" fill="${rimShift}" opacity="0.08"/>
+              <rect x="424" y="0" width="56" height="270" fill="#111015"/>
+              <!-- 车厢后排剪影与积水反光 -->
+              <path d="M180 270 L204 214 L430 202 L480 270 Z" fill="#121116" stroke="rgba(255,240,220,0.08)" stroke-width="1"/>
+              <ellipse cx="122" cy="248" rx="115" ry="15" fill="${warmShift}" opacity="0.16"/>
+              <ellipse cx="330" cy="244" rx="105" ry="14" fill="${rimShift}" opacity="0.1"/>
+              <!-- 陈默写实电影侧身剪影（俯身回头望向门缝） -->
+              <path d="M234 270 L248 188 C253 166 272 152 296 150 L316 152 C340 156 358 172 368 198 L382 270 Z" fill="#16151b" stroke="${rimShift}" stroke-opacity="0.52" stroke-width="1.2"/>
+              <path d="M276 151 C272 140 271 124 278 113 C284 103 297 100 308 104 C319 108 323 120 321 133 C319 143 313 149 306 152 Z" fill="#18171e" stroke="${warmShift}" stroke-opacity="0.58" stroke-width="1.2"/>
+              <!-- 侧脸边缘暖光轮廓与围裙反光边 -->
+              <path d="M279 113 C274 123 274 137 278 148" stroke="${warmShift}" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M250 192 C258 174 272 162 288 158" stroke="${warmShift}" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- 浸湿牛皮信封焦点（带折角与暖光高光） -->
+              <g transform="rotate(-9 204 206)">
+                <rect x="200" y="198" width="54" height="34" rx="2" fill="#523b26" stroke="${warmShift}" stroke-width="1.4"/>
+                <path d="M201 199 L227 217 L253 199" stroke="${warmShift}" stroke-opacity="0.65" stroke-width="1"/>
+              </g>
+              <!-- 细雨斜纹 -->
+              <g stroke="rgba(239,235,229,0.22)" stroke-width="0.9">
+                <line x1="28" y1="134" x2="18" y2="174"/><line x1="62" y1="142" x2="52" y2="184"/>
+                <line x1="104" y1="130" x2="94" y2="170"/><line x1="142" y1="146" x2="132" y2="186"/>
+                <line x1="48" y1="192" x2="38" y2="232"/><line x1="118" y1="186" x2="108" y2="226"/>
+                <line x1="164" y1="168" x2="154" y2="208"/>
+              </g>
+              <!-- 电影三分线与取景角标 -->
+              <g stroke="rgba(255,240,220,0.075)" stroke-width="0.8">
+                <line x1="160" y1="0" x2="160" y2="270"/><line x1="320" y1="0" x2="320" y2="270"/>
+                <line x1="0" y1="90" x2="480" y2="90"/><line x1="0" y1="180" x2="480" y2="180"/>
+              </g>
+              <g stroke="rgba(255,159,69,0.58)" stroke-width="1.2">
+                <path d="M20 34 V20 H34"/><path d="M446 20 H460 V34"/>
+                <path d="M20 236 V250 H34"/><path d="M446 250 H460 V236"/>
+              </g>
+              <defs>
+                <linearGradient id="rainGlow" x1="0" y1="180" x2="255" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="${warmShift}" stop-opacity="0.28"/>
+                  <stop offset="0.6" stop-color="${warmShift}" stop-opacity="0.09"/>
+                  <stop offset="1" stop-color="${warmShift}" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="rainCore" x1="0" y1="140" x2="195" y2="245" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffd199" stop-opacity="0.16"/>
+                  <stop offset="1" stop-color="${warmShift}" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="hud-top mono">
+              <span class="hud-pill tg">SHOT 04 · MCU · 35mm</span>
+              <span class="hud-pill ok">VQA 96/100 PASS</span>
+            </div>
+            <div class="hud-bottom mono">
+              <span class="hud-pill">seed ${activeSeed}</span>
+              <span class="hud-pill">缓推 3.6s · 24fps</span>
+            </div>
           </div>
-          <span class="tag-pill green mono">VQA 过检</span>
-        </div>
-        <div class="shot-row">
-          <div>
-            <div class="shot-row-meta mono" style="color: var(--sapphire);">SHOT 05 · 过肩反打 OTS · 固定 4.2s · 180° 光向换边</div>
-            <div class="shot-row-text">卷帘门外黑色雨伞缓缓抬起，雨水沿伞骨滑落积水映出霓虹反光</div>
+          <div class="frame-caption-bar mono">
+            <div class="seed-history">
+              <span class="dim" style="font-size:11px;margin-right:4px;">抽卡历史</span>
+              ${verBtns}
+            </div>
+            <button type="button" class="demo-btn" id="demo-reroll-btn">换种子直连重抽 ↻</button>
           </div>
-          <span class="tag-pill sapphire mono">首帧已锁定</span>
         </div>
-        <div class="demo-action-bar mono">
-          <span>支持单条设定图 / 首帧 / 视频换新随机种子直连重抽，历史版本随时回切</span>
-          <button type="button" class="demo-btn subtle" id="demo-reroll-btn">模拟换种子重抽 ↻</button>
+
+        <div class="shot-list">
+          <div class="shot-row active-shot">
+            <div>
+              <div class="shot-row-meta mono">SHOT 04 · 中近景 MCU · 缓推 3.6s · seed ${activeSeed}</div>
+              <div class="shot-row-text">陈默俯身拾起车座下浸湿的牛皮信封，警觉抬头望向半开的卷帘门缝</div>
+            </div>
+            <span class="badge-chip ok mono">VQA 过检</span>
+          </div>
+          <div class="shot-row">
+            <div>
+              <div class="shot-row-meta mono">SHOT 05 · 过肩反打 OTS · 固定 4.2s · 180° 光向换边</div>
+              <div class="shot-row-text">卷帘门外黑色雨伞缓缓抬起，雨水沿伞骨滑落积水映出霓虹反光</div>
+            </div>
+            <span class="badge-chip teal mono">首帧已锁定</span>
+          </div>
+          <div class="ws-pane" style="padding:12px 14px;gap:6px;">
+            <div class="ws-pane-head mono">
+              <span class="text-teal">单条精准返工机制</span>
+              <span>零连坐锁态</span>
+            </div>
+            <p class="ws-pane-desc">单条设定图、首帧或视频可随时换随机种子直连重抽，所有历史版本保留在轨随时回切，已过检镜头默认锁定不覆写。</p>
+          </div>
         </div>
       </div>
     `;
+
     const rerollBtn = $('demo-reroll-btn');
     if (rerollBtn) {
       rerollBtn.addEventListener('click', () => {
-        state.demoSeed = Math.floor(100000 + Math.random() * 899999);
+        const nextSeed = Math.floor(100000 + Math.random() * 899999);
+        state.demoSeed = nextSeed;
+        if (state.demoSeeds.length >= 4) state.demoSeeds.shift();
+        state.demoSeeds.push(nextSeed);
+        state.demoActiveSeedIdx = state.demoSeeds.length - 1;
         renderWorkbenchStage('shotlist');
-        showToast(`演示：已换新随机种子 ${state.demoSeed} 重抽，旧版本已自动归档留史`);
+        showToast(`演示：已换新随机种子 ${nextSeed} 重抽，旧版本已归档留史`);
       });
     }
+    body.querySelectorAll('.ver-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.seedIdx);
+        if (Number.isInteger(idx) && state.demoSeeds[idx]) {
+          state.demoActiveSeedIdx = idx;
+          state.demoSeed = state.demoSeeds[idx];
+          renderWorkbenchStage('shotlist');
+        }
+      });
+    });
     return;
   }
 
   if (stageKey === 'agent') {
+    const statusText = state.demoAgentStatus === 'approved'
+      ? '演示态：已授权进入执行队列'
+      : (state.demoAgentStatus === 'cancelled' ? '演示态：已取消，零费用消耗' : '状态：等待确认');
+    const badgeLabel = state.demoAgentStatus === 'approved'
+      ? '付费操作确认卡 · 已授权'
+      : (state.demoAgentStatus === 'cancelled' ? '付费操作确认卡 · 已取消' : '付费操作确认卡 · 待授权');
+    const badgeCls = state.demoAgentStatus === 'approved' ? 'ok' : (state.demoAgentStatus === 'cancelled' ? 'teal' : 'tg');
+
     body.innerHTML = `
-      <div class="demo-card warn-card">
-        <div class="demo-head mono">
-          <span class="tag-pill warn">付费操作确认卡 · 等待授权</span>
-          <span class="meta-hint">干跑锚点 plan_hash: 8f3a1c</span>
+      <div class="ws-split">
+        <div class="ws-pane">
+          <div class="ws-pane-head mono">
+            <span class="text-teal">PRODUCER AGENT · 唯一制片助理</span>
+            <span>干跑预检完成</span>
+          </div>
+          <div class="agent-chat-log">
+            <div class="chat-bubble user">把《雨夜洗车行》第 1 集全部 14 个镜头生成视频，优先稳角色连贯，先报费用再执行。</div>
+            <div class="chat-bubble agent">
+              已完成只读预检（未开机）：第 1 集 14/14 镜首帧均已过检并锁定参考槽，建议走云 GPU 5090 MiniMax H3 批量执行，完成后自动安全关机。
+              <div class="check-pills mono">
+                <span>14/14 首帧就绪</span>
+                <span>预检 0 开机</span>
+                <span>plan_hash: 8f3a1c</span>
+              </div>
+            </div>
+          </div>
+          <div class="ws-footer-bar mono">
+            <span>防漂移校验通过 · 等待人工拍板</span>
+            <span class="text-teal">可随时取消</span>
+          </div>
         </div>
-        <h4 class="demo-title">即将执行《雨夜洗车行》第 1 集 · 14 镜视频批量生成</h4>
-        <p class="demo-desc">仅在你点击「确认授权」后才会拉起云端算力或调用付费接口；只读预检永不开机，重启后对在途任务只恢复轮询。</p>
-        <div class="demo-grid-2" style="margin-top: 14px;">
-          <div class="kv-box">
-            <span class="label">当前默认视频路线</span>
-            <strong class="mono">云 GPU 5090 · MiniMax H3</strong>
+
+        <div class="ws-pane accent-tg">
+          <div class="ws-pane-head mono">
+            <span class="badge-chip ${badgeCls}">${badgeLabel}</span>
+            <span>干跑锚点 8f3a1c</span>
           </div>
-          <div class="kv-box">
-            <span class="label">预计耗时与算力成本</span>
-            <strong class="mono text-cyan">约 11 分钟 · 预估 ￥2.40</strong>
+          <h4 class="ws-pane-title">批量生成第 1 集 · 14 镜视频</h4>
+          <p class="ws-pane-desc">仅在你点击「确认授权执行」后才会拉起算力或调用付费接口；异常重启对在途任务只恢复轮询，绝不重复下单。</p>
+          <div class="gate-kv-grid">
+            <div class="kv-box">
+              <span class="label">默认视频路线</span>
+              <strong class="mono">云 GPU 5090 · H3</strong>
+            </div>
+            <div class="kv-box">
+              <span class="label">预估耗时与算力费</span>
+              <strong class="mono text-tg">约 11 分钟 · ￥2.40</strong>
+            </div>
           </div>
-        </div>
-        <div class="demo-action-bar" style="margin-top: 14px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="demo-btn primary" id="demo-approve-btn">确认授权执行</button>
-            <button type="button" class="demo-btn subtle" id="demo-cancel-btn">暂不执行（保持关机）</button>
+          <div class="ws-footer-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="demo-btn primary" id="demo-approve-btn">确认授权执行</button>
+              <button type="button" class="demo-btn" id="demo-cancel-btn">暂不执行（保持关机）</button>
+            </div>
+            <span id="demo-confirm-state" class="mono">${statusText}</span>
           </div>
-          <span id="demo-confirm-state" class="mono">当前状态：等待确认</span>
         </div>
       </div>
     `;
     const approveBtn = $('demo-approve-btn');
     const cancelBtn = $('demo-cancel-btn');
-    const confirmText = $('demo-confirm-state');
     const gpuStatus = $('demo-gpu-status');
+    const gpuLed = $('demo-gpu-led');
     if (approveBtn) {
       approveBtn.addEventListener('click', () => {
-        if (confirmText) confirmText.textContent = '演示态：已授权，按预估预算进入执行队列';
+        state.demoAgentStatus = 'approved';
         if (gpuStatus) gpuStatus.textContent = '云 GPU 门卫：按需开机运行中（空闲将自动关机）';
+        if (gpuLed) gpuLed.classList.add('running');
+        renderWorkbenchStage('agent');
         showToast('演示：确认后才触发开机与生成，绝不静默扣费');
       });
     }
     if (cancelBtn) {
       cancelBtn.addEventListener('click', () => {
-        if (confirmText) confirmText.textContent = '演示态：已取消，零费用消耗';
+        state.demoAgentStatus = 'cancelled';
         if (gpuStatus) gpuStatus.textContent = '云 GPU 门卫：待机已关机 (￥0.00/h)';
+        if (gpuLed) gpuLed.classList.remove('running');
+        renderWorkbenchStage('agent');
         showToast('演示：已取消操作，云 GPU 维持关机状态');
       });
     }
@@ -345,43 +603,81 @@ function renderWorkbenchStage(stageKey) {
 
   // post
   body.innerHTML = `
-    <div class="demo-card highlight">
-      <div class="demo-head mono">
-        <span class="text-cyan">POST · 多轨时间轴混音与广电响度对齐</span>
-        <span class="tag-pill green">H.264 成片已交付</span>
+    <div class="nle-shell">
+      <div class="nle-timeline">
+        <div class="ws-pane-head mono">
+          <span class="text-teal">NLE TIMELINE · 多轨混音与成片交付</span>
+          <span class="badge-chip ok">H.264 成片已就绪</span>
+        </div>
+        <div class="nle-tracks-wrap">
+          <div class="time-ruler mono">
+            <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span>
+          </div>
+          <div class="playhead-line" aria-hidden="true"></div>
+          <div class="track-stack mono">
+            <div class="track-row">
+              <span class="track-label">V1 画面</span>
+              <div class="track-lane">
+                <div class="clip-seg v-clip" style="flex:1.1"><span>S01–S03</span></div>
+                <div class="clip-seg v-clip active" style="flex:1.6"><span>S04 雨夜拾信封 · 3.6s</span><span>24fps</span></div>
+                <div class="clip-seg v-clip" style="flex:1.4"><span>S05–S10</span></div>
+                <div class="clip-seg v-clip" style="flex:0.9"><span>S11–S14</span></div>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="track-label">A1 对白</span>
+              <div class="track-lane">
+                <div class="clip-seg a1-clip" style="flex:1.8">
+                  <span>LLM 配音导演 · 克制压低</span>
+                  <span class="wave-bars" aria-hidden="true">
+                    <i style="height:10px;animation-delay:0s"></i><i style="height:15px;animation-delay:0.15s"></i>
+                    <i style="height:8px;animation-delay:0.3s"></i><i style="height:14px;animation-delay:0.45s"></i>
+                    <i style="height:11px;animation-delay:0.6s"></i>
+                  </span>
+                </div>
+                <div class="clip-seg a1-clip" style="flex:1.2">
+                  <span>句界双拍衔接</span>
+                  <span class="wave-bars" aria-hidden="true">
+                    <i style="height:9px;animation-delay:0.2s"></i><i style="height:13px;animation-delay:0.4s"></i>
+                    <i style="height:7px;animation-delay:0.55s"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="track-label">A2 音景</span>
+              <div class="track-lane">
+                <div class="clip-seg a2-clip">
+                  <span>自定义 BGM 曲库压限 + 300ms Room Tone 换场平滑</span>
+                  <span>-16.5 LUFS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ws-footer-bar mono">
+          <span>22/22 切点跳变 ≤ 3.5 dB · 字幕安全区对齐</span>
+          <span class="text-teal">1920×1080 · H.264 MP4</span>
+        </div>
       </div>
-      <div class="track-stack mono">
-        <div class="track-row">
-          <span class="track-label">V1 画面</span>
-          <div class="track-clip v1">
-            <span>S01 – S14 · 60.4s · 24fps 光流补顺 & 接缝淡出</span>
-            <span>1920×1080</span>
-          </div>
+
+      <div class="lufs-meter-card mono">
+        <div class="ws-pane-head">
+          <span>MASTER SCOPE</span>
+          <span class="text-ok">PASS</span>
         </div>
-        <div class="track-row">
-          <span class="track-label">A1 对白</span>
-          <div class="track-clip a1">
-            <span>LLM 配音导演（潜台词 + 句界双拍无缝拼接）</span>
-            <span class="wave-bars" aria-hidden="true">
-              <i style="height:12px; animation-delay:0s"></i>
-              <i style="height:8px; animation-delay:0.15s"></i>
-              <i style="height:14px; animation-delay:0.3s"></i>
-              <i style="height:7px; animation-delay:0.45s"></i>
-              <i style="height:11px; animation-delay:0.6s"></i>
-            </span>
-          </div>
+        <div>
+          <div class="dim" style="font-size:11px;margin-bottom:3px;">广电响度目标</div>
+          <div class="lufs-big">-16.5 <span style="font-size:12px;color:var(--ink-3);">LUFS</span></div>
         </div>
-        <div class="track-row">
-          <span class="track-label">A2 音景</span>
-          <div class="track-clip a2">
-            <span>用户 BGM 曲库压限 + 300ms Room Tone 换场过渡</span>
-            <span>-16.5 LUFS</span>
-          </div>
+        <div class="meter-bars">
+          <div class="meter-bar-row"><span>L</span><div class="meter-track"><div class="meter-fill" style="width:76%"></div></div><span>-1.4</span></div>
+          <div class="meter-bar-row"><span>R</span><div class="meter-track"><div class="meter-fill" style="width:72%"></div></div><span>-1.6</span></div>
         </div>
-      </div>
-      <div class="demo-action-bar mono">
-        <span>22/22 切点音频跳变 ≤ 3.5 dB · 内置字幕安全区排版</span>
-        <span class="text-cyan">一键打开成片所在目录</span>
+        <div class="ws-footer-bar" style="padding-top:8px;">
+          <span>60.4s 成片落盘</span>
+          <span class="text-tg">本机可播</span>
+        </div>
       </div>
     </div>
   `;
@@ -424,7 +720,7 @@ function initPipeline() {
     });
     detail.innerHTML = `
       <div class="pipeline-detail-main">
-        <h3><span class="mono text-sapphire" style="margin-right:8px;">STEP ${item.num}</span>${item.name}</h3>
+        <h3><span class="mono text-tg" style="margin-right:8px;">STEP ${item.num}</span>${item.name}</h3>
         <p>${item.desc}</p>
       </div>
       <div class="pipeline-detail-tags mono">
@@ -448,7 +744,7 @@ function initPipeline() {
 const ROUTE_DATA = {
   api: {
     badge: '轻薄本首选 · 无需独立显卡',
-    badgeClass: 'sapphire',
+    badgeClass: 'tg',
     title: '全云端 API 弹性混搭路线',
     desc: '零硬件门槛，填入你自己的模型 API 或中转站密钥即可开工。主面板支持一键免费同步账号可用模型，并随时手填新发布的模型 ID，无需等待软件发版。',
     items: [
@@ -461,7 +757,7 @@ const ROUTE_DATA = {
   },
   cloud: {
     badge: '高频量产性价比 · 按需秒启',
-    badgeClass: 'cyan',
+    badgeClass: 'teal',
     title: '云 GPU 金镜像 + 开源底座路线',
     desc: '针对高频批量产片团队。依托经完整冷启验收的社区金镜像按需一键拉起云端 RTX 5090，配合多机并发大幅降低单集画面成本，跑完自动关机止损。',
     items: [
@@ -474,7 +770,7 @@ const ROUTE_DATA = {
   },
   local: {
     badge: '零生图边际费 · 资产离线',
-    badgeClass: 'green',
+    badgeClass: 'ok',
     title: '本机 NVIDIA 显卡独立托管路线',
     desc: '适合配备 RTX 12 GB+ 显卡的创作者。影坊在隔离目录内独立托管本地生图运行时，反复抽卡调整角色三视图与场景首帧零 API 费用。',
     items: [
@@ -497,10 +793,11 @@ function renderRoute(key) {
     btn.setAttribute('aria-selected', String(active));
   });
   panel.innerHTML = `
-    <div class="route-panel-head">
-      <span class="tag-pill ${r.badgeClass} mono">${r.badge}</span>
+    <div class="route-summary-col">
+      <div><span class="badge-chip ${r.badgeClass} mono">${r.badge}</span></div>
       <h3>${r.title}</h3>
       <p>${r.desc}</p>
+      <div class="route-tip">${r.tip}</div>
     </div>
     <div class="route-items-grid">
       ${r.items.map((it) => `
@@ -510,7 +807,6 @@ function renderRoute(key) {
         </div>
       `).join('')}
     </div>
-    <div class="route-tip">${r.tip}</div>
   `;
 }
 
@@ -927,7 +1223,7 @@ function renderHotUpdate(manifest) {
   $('meta-git-short').textContent = manifest?.git ? `git ${manifest.git.slice(0, 7)}` : '';
   $('meta-hot-size').textContent = manifest ? `${label} ${formatBytes(sizes.code)}` : '—';
   $('metric-hot-size').textContent = formatBytes(sizes.code);
-  $('metric-hot-label').textContent = manifest ? `热更${label} · 下载量以客户端提示为准` : '热更信息暂不可用';
+  $('metric-hot-label').textContent = manifest ? `热更${label} · 下载量以客户端为准` : '热更信息暂不可用';
   $('meta-runtime-info').textContent = manifest?.runtime ? `Node ${manifest.runtime}` : '—';
   $('metric-runtime').textContent = manifest?.runtime ? `Node ${manifest.runtime.split('.')[0]} 内置` : '—';
   $('layer-code-label').textContent = full ? '整包更新' : 'code 代码层';
@@ -991,15 +1287,24 @@ async function syncReleaseData() {
   const warnings = [];
   if (!download) warnings.push('首装包清单暂不可用，已禁用无效下载，请稍后重试或查看安装指引。');
   if (!manifest) warnings.push('热更清单暂不可用，无法确认在线版本。');
-  const errText = $('status-error-text');
-  if (errText) errText.textContent = warnings.join(' ');
-  else $('status-error').textContent = warnings.join(' ');
-  $('status-error').hidden = !warnings.length;
+  const warningText = warnings.join(' ');
+  const errEl = $('status-error');
+  if (errEl) {
+    errEl.textContent = warningText;
+    errEl.hidden = !warnings.length;
+  }
+  const errBox = $('status-error-box');
+  if (errBox) errBox.hidden = !warnings.length;
 }
 
 // =========================================================================
 // 9. 独立同步商业报价与公测政策（与 COS 下载清单完全隔离，互不阻塞）
 // =========================================================================
+function isStaticOnlyHost(hostname) {
+  const host = String(hostname || '').trim().toLowerCase();
+  return /(?:^|\.)(?:github\.io|gitee\.io|pages\.dev)$/.test(host);
+}
+
 function resolvePublicOfferUrl() {
   if (typeof window !== 'undefined' && typeof window.YF_PUBLIC_OFFER_URL === 'string' && window.YF_PUBLIC_OFFER_URL.trim()) {
     return window.YF_PUBLIC_OFFER_URL.trim();
@@ -1008,7 +1313,12 @@ function resolvePublicOfferUrl() {
   if (proto === 'http:' || proto === 'https:') {
     const sec = $('pricing');
     const attr = sec?.getAttribute?.('data-offer-url');
-    if (attr) return new URL(attr, `${window.location.origin}/`).href;
+    if (attr) {
+      if (attr.startsWith('/') && isStaticOnlyHost(window?.location?.hostname)) {
+        return '';
+      }
+      return new URL(attr, `${window.location.origin}/`).href;
+    }
   }
   return '';
 }
